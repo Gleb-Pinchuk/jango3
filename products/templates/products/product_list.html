@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог товаров{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Каталог товаров</h1>
+    
+    {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                    {% else %}
+                        <div class="product-image">Нет изображения</div>
+                    {% endif %}
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description|truncatewords:15 }}</p>
+                        <div class="product-price">{{ product.price }} ₽</div>
+                        <a href="{% url 'products:product_detail' product.pk %}" class="btn btn-outline">Подробнее</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Товары не найдены.</p>
+    {% endif %}
+</div>
+{% endblock %}
