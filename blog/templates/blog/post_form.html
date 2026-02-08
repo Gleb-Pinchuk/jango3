@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if object %}Редактировать{% else %}Создать{% endif %} статью</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        textarea { height: 150px; }
+        .checkbox { margin-top: 10px; }
+        .btn { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .btn:hover { background: #218838; }
+        .back-link { display: inline-block; margin-top: 15px; color: #007bff; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{% if object %}Редактировать статью{% else %}Новая статья{% endif %}</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="{{ form.title.id_for_label }}">Заголовок:</label>
+            {{ form.title }}
+
+            <label for="{{ form.content.id_for_label }}">Содержимое:</label>
+            {{ form.content }}
+
+            <label for="{{ form.preview.id_for_label }}">Превью (изображение):</label>
+            {{ form.preview }}
+
+            <div class="checkbox">
+                {{ form.is_published }}
+                <label for="{{ form.is_published.id_for_label }}">Опубликовать сразу</label>
+            </div>
+
+            <button type="submit" class="btn">Сохранить</button>
+        </form>
+
+        <a href="{% url 'blog:post_list' %}" class="back-link">← Отмена</a>
+    </div>
+</body>
+</html>
