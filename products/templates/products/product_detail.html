@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ object.name }}</h1>
+    
+    {% if object.image %}
+        <img src="{{ object.image.url }}" alt="{{ object.name }}" style="max-width:100%; height:auto; border-radius:12px; margin:1rem 0;">
+    {% endif %}
+    
+    <p>{{ object.description }}</p>
+    <p class="product-price" style="font-size:1.5rem;">{{ object.price }} ₽</p>
+    
+    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        {% if user.is_authenticated %}
+            <a href="{% url 'products:product_edit' object.pk %}" class="btn">Редактировать</a>
+            <a href="{% url 'products:product_delete' object.pk %}" class="btn btn-danger">Удалить</a>
+        {% endif %}
+        <a href="{% url 'products:product_list' %}" class="btn btn-outline">← Назад</a>
+    </div>
+</div>
+{% endblock %}
